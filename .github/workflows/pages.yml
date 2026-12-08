@@ -26,9 +26,25 @@ jobs:
           set -euo pipefail
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'
           echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
+      - name: Get APK cache key
+        id: apk-key
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          key=$(gh api repos/shuttero/Shuttero-Releases/releases/latest --jq '.tag_name as $tag | .assets[] | select(.name == ("Shuttero-" + ($tag | ltrimstr("v")) + ".apk")) | "\(.id)-\(.digest // "no-digest")"')
+          test -n "$key"
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Restore APK cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/shuttero-apk
+          key: shuttero-apk-v1-${{ steps.apk-key.outputs.key }}
+
       - name: Verify the stable APK and synchronize releases
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHUTTERO_APK_CACHE: ${{ runner.temp }}/shuttero-apk
         run: python scripts/sync_releases.py --output /tmp/shuttero-release-state.json
       - name: Generate the static site
         run: python scripts/build_site.py --state /tmp/shuttero-release-state.json --output _site
