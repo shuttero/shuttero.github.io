@@ -24,7 +24,7 @@ jobs:
       - name: Install Android verification tools
         run: |
           set -euo pipefail
-          sdkmanager 'build-tools;36.0.0'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'build-tools;36.0.0'
           echo "$ANDROID_HOME/build-tools/36.0.0" >> "$GITHUB_PATH"
       - name: Verify the stable APK and synchronize releases
         env:
