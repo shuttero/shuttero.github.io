@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "firstPublishedAt": "2026-12-08T21:49:00Z",
+  "download": {
+    "version": "1.0.0",
+    "tag": "v1.0.0",
+    "publishedAt": "2026-12-08T21:49:00Z",
+    "assetId": 852441852,
+    "releaseId": 474376974,
+    "apkName": "Shuttero-1.0.0.apk",
+    "sizeBytes": 20349284,
+    "apkUrl": "https://github.com/shuttero/Shuttero-Releases/releases/download/v1.0.0/Shuttero-1.0.0.apk",
+    "releaseUrl": "https://github.com/shuttero/Shuttero-Releases/releases/tag/v1.0.0",
+    "sha256": "6d41cdbbad0a627d97a73e0d41901914481d1ac6b4b5a2d8f53fe2e41a24b493",
+    "certificateSha256": "93d743b00f311388f09f956b93fd100daa450274cf90b00f2e64753c52db7115",
+    "versionCode": 21,
+    "minSdk": 28,
+    "targetSdk": 36,
+    "applicationId": "lab.shutter.shutterlab",
+    "buildType": "Production Release"
+  },
+  "releases": [
+    {
+      "version": "1.0.0",
+      "publishedAt": "2026-12-08T21:49:00Z",
+      "title": {
+        "ru": "Первый публичный выпуск",
+        "en": "First public release"
+      },
+      "description": {
+        "ru": "Shuttero — бесплатное независимое приложение для проверки выдержек и ведения коллекции плёночной фототехники.",
+        "en": "Shuttero is an independent, free application for testing shutter speeds and managing a film camera collection."
+      },
+      "changes": {
+        "ru": [
+          "Проверка выдержек затворов плёночных фотоаппаратов.",
+          "Ведение коллекции фототехники.",
+          "История измерений.",
+          "Диагностические отчёты.",
+          "Библиотека плёночных фотоаппаратов.",
+          "Резервное копирование и восстановление данных.",
+          "Русская и английская локализации.",
+          "Темы Black, Paper и Auto.",
+          "Добровольная финансовая поддержка разработчика."
+        ],
+        "en": [
+          "Film camera shutter speed testing.",
+          "Camera collection management.",
+          "Measurement history.",
+          "Diagnostic reports.",
+          "Film camera library.",
+          "Data backup and restoration.",
+          "Russian and English localizations.",
+          "Black, Paper and Auto themes.",
+          "Voluntary financial support for the developer."
+        ]
+      },
+      "url": "https://github.com/shuttero/Shuttero-Releases/releases/tag/v1.0.0"
+    }
+  ]
+}

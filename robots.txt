@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Review build: HTML contains noindex. Not an access-control mechanism.
