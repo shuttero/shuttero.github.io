@@ -74,8 +74,30 @@ def sync(fetch,download_fn,verify_fn,initial):
     check(m['publishedAt']>=POLICY['firstPublishedAt'],'Unexpected release before pinned first publication')
     # Prevent a rollback below the baseline if a maintainer accidentally sets an earlier release as latest.
     check(tuple(map(int,m['version'].split('.'))) >= tuple(map(int,initial['download']['version'].split('.'))),'Latest tag is older than baseline')
-    with tempfile.TemporaryDirectory() as d:
-        path=Path(d)/m['apkName'];download_fn(m,path);verified=verify_fn(m,path)
+    cache_dir = os.environ.get('SHUTTERO_APK_CACHE')
+    cached = None
+
+    if cache_dir and m.get('digest'):
+        folder = Path(cache_dir)
+        folder.mkdir(parents=True, exist_ok=True)
+        cached = folder / (
+            str(m['assetId']) + '-' + m['digest'][7:] + '.apk'
+        )
+
+    if cached is not None and cached.is_file():
+        print('APK cache HIT: verifying cached APK')
+        verified = verify_fn(m, cached)
+    else:
+        print('APK cache MISS: downloading APK')
+        with tempfile.TemporaryDirectory(
+            dir=cached.parent if cached is not None else None
+        ) as d:
+            path = Path(d) / m['apkName']
+            download_fn(m, path)
+            verified = verify_fn(m, path)
+            if cached is not None:
+                os.replace(path, cached)
+
     # Re-read official latest after transfer to detect release/asset changes during verification.
     check(identity(fetch(API+'/latest'))==m,'Latest release or APK changed while verifying; retry')
     result=dict(m);result.pop('digest');result.pop('assetUpdatedAt');result.update(verified)
