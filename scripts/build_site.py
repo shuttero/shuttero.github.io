@@ -45,6 +45,8 @@ def main():
         src=f.relative_to(ROOT).as_posix();cp=canonical(src)
         for lang in ('ru','en'):
             dest=path_for(src,lang);s=B(f.read_text(),'html.parser');s.html['lang']=lang;s.html['data-locale']=lang;s.html['data-route']=cp
+            from contact_links import add_contacts
+            add_contacts(s,src)
             for n in s.select('[data-i]'):
                 k=n['data-i'];n.string=words[lang].get(k,n.get_text())
             for n in s.select('[data-placeholder]'):n['placeholder']=words[lang].get(n['data-placeholder'],'')
